@@ -1,7 +1,7 @@
 // @ts-ignore
 import { connect } from 'cloudflare:sockets';
 
-// How to generate your own UUID:
+// How to generate your own 3c58c4d1-2657-4648-b4f5-8d2552ff51eb:
 // [Windows] Press "Win + R", input cmd and run:  Powershell -NoExit -Command "[guid]::NewGuid()"
 let userID = 'd342d11e-d424-4583-b36e-524ab1f0afa4';
 
@@ -16,21 +16,21 @@ let พร็อกซีไอพี = พร็อกซีไอพีs[Math.
 
 let dohURL = 'https://freedns.controld.com/p0'; // https://github.com/serverless-dns/serverless-dns OR xxx.xxx.workers.dev [README.md]
 
-if (!isValidUUID(userID)) {
-	throw new Error('uuid is invalid');
+if (!isValid3c58c4d1-2657-4648-b4f5-8d2552ff51eb(userID)) {
+	throw new Error('3c58c4d1-2657-4648-b4f5-8d2552ff51eb is invalid');
 }
 
 export default {
 	/**
 	 * @param {import("@cloudflare/workers-types").Request} request
-	 * @param {{UUID: string, พร็อกซีไอพี: string, DNS_RESOLVER_URL: string, NODE_ID: int, API_HOST: string, API_TOKEN: string}} env
+	 * @param {{3c58c4d1-2657-4648-b4f5-8d2552ff51eb: string, พร็อกซีไอพี: string, DNS_RESOLVER_URL: string, NODE_ID: int, API_HOST: string, API_TOKEN: string}} env
 	 * @param {import("@cloudflare/workers-types").ExecutionContext} ctx
 	 * @returns {Promise<Response>}
 	 */
 	async fetch(request, env, ctx) {
-		// uuid_validator(request);
+		// 3c58c4d1-2657-4648-b4f5-8d2552ff51eb_validator(request);
 		try {
-			userID = env.UUID || userID;
+			userID = env.3c58c4d1-2657-4648-b4f5-8d2552ff51eb || userID;
 			พร็อกซีไอพี = env.พร็อกซีไอพี || พร็อกซีไอพี;
 			dohURL = env.DNS_RESOLVER_URL || dohURL;
 			let userID_Path = userID;
@@ -72,7 +72,7 @@ export default {
 					};
 					case `/bestip/${userID_Path}`: {
 						const headers = request.headers;
-						const url = `https://sub.xf.free.hr/auto?host=${request.headers.get('Host')}&uuid=${userID}&path=/`;
+						const url = `https://sub.xf.free.hr/auto?host=${request.headers.get('Host')}&3c58c4d1-2657-4648-b4f5-8d2552ff51eb=${userID}&path=/`;
 						const bestSubConfig = await fetch(url, { headers: headers });
 						return bestSubConfig;
 					};
@@ -114,7 +114,7 @@ export default {
 	},
 };
 
-export async function uuid_validator(request) {
+export async function 3c58c4d1-2657-4648-b4f5-8d2552ff51eb_validator(request) {
 	const hostname = request.headers.get('Host');
 	const currentDate = new Date();
 
@@ -127,7 +127,7 @@ export async function uuid_validator(request) {
 
 	// const daliy_sub = formattedDate + subdomain
 	const hashHex = await hashHex_f(subdomain);
-	// subdomain string contains timestamps utc and uuid string TODO.
+	// subdomain string contains timestamps utc and 3c58c4d1-2657-4648-b4f5-8d2552ff51eb string TODO.
 	console.log(hashHex, subdomain, formattedDate);
 }
 
@@ -344,7 +344,7 @@ function makeReadableWebSocketStream(webSocketServer, earlyDataHeader, log) {
 /**
  * Processes the วเลส header buffer and returns an object with the relevant information.
  * @param {ArrayBuffer} วเลสBuffer The วเลส header buffer to process.
- * @param {string} userID The user ID to validate against the UUID in the วเลส header.
+ * @param {string} userID The user ID to validate against the 3c58c4d1-2657-4648-b4f5-8d2552ff51eb in the วเลส header.
  * @returns {{
  *  hasError: boolean,
  *  message?: string,
@@ -369,13 +369,13 @@ function processวเลสHeader(วเลสBuffer, userID) {
 	let isUDP = false;
 	const slicedBuffer = new Uint8Array(วเลสBuffer.slice(1, 17));
 	const slicedBufferString = stringify(slicedBuffer);
-	// check if userID is valid uuid or uuids split by , and contains userID in it otherwise return error message to console
-	const uuids = userID.includes(',') ? userID.split(",") : [userID];
-	// uuid_validator(hostName, slicedBufferString);
+	// check if userID is valid 3c58c4d1-2657-4648-b4f5-8d2552ff51eb or 3c58c4d1-2657-4648-b4f5-8d2552ff51ebs split by , and contains userID in it otherwise return error message to console
+	const 3c58c4d1-2657-4648-b4f5-8d2552ff51ebs = userID.includes(',') ? userID.split(",") : [userID];
+	// 3c58c4d1-2657-4648-b4f5-8d2552ff51eb_validator(hostName, slicedBufferString);
 
 
-	// isValidUser = uuids.some(userUuid => slicedBufferString === userUuid.trim());
-	isValidUser = uuids.some(userUuid => slicedBufferString === userUuid.trim()) || uuids.length === 1 && slicedBufferString === uuids[0].trim();
+	// isValidUser = 3c58c4d1-2657-4648-b4f5-8d2552ff51ebs.some(user3c58c4d1-2657-4648-b4f5-8d2552ff51eb => slicedBufferString === user3c58c4d1-2657-4648-b4f5-8d2552ff51eb.trim());
+	isValidUser = 3c58c4d1-2657-4648-b4f5-8d2552ff51ebs.some(user3c58c4d1-2657-4648-b4f5-8d2552ff51eb => slicedBufferString === user3c58c4d1-2657-4648-b4f5-8d2552ff51eb.trim()) || 3c58c4d1-2657-4648-b4f5-8d2552ff51ebs.length === 1 && slicedBufferString === 3c58c4d1-2657-4648-b4f5-8d2552ff51ebs[0].trim();
 
 	console.log(`userID: ${slicedBufferString}`);
 
@@ -571,14 +571,14 @@ function base64ToArrayBuffer(base64Str) {
 }
 
 /**
- * Checks if a given string is a valid UUID.
- * Note: This is not a real UUID validation.
- * @param {string} uuid The string to validate as a UUID.
- * @returns {boolean} True if the string is a valid UUID, false otherwise.
+ * Checks if a given string is a valid 3c58c4d1-2657-4648-b4f5-8d2552ff51eb.
+ * Note: This is not a real 3c58c4d1-2657-4648-b4f5-8d2552ff51eb validation.
+ * @param {string} 3c58c4d1-2657-4648-b4f5-8d2552ff51eb The string to validate as a 3c58c4d1-2657-4648-b4f5-8d2552ff51eb.
+ * @returns {boolean} True if the string is a valid 3c58c4d1-2657-4648-b4f5-8d2552ff51eb, false otherwise.
  */
-function isValidUUID(uuid) {
-	const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-	return uuidRegex.test(uuid);
+function isValid3c58c4d1-2657-4648-b4f5-8d2552ff51eb(3c58c4d1-2657-4648-b4f5-8d2552ff51eb) {
+	const 3c58c4d1-2657-4648-b4f5-8d2552ff51ebRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+	return 3c58c4d1-2657-4648-b4f5-8d2552ff51ebRegex.test(3c58c4d1-2657-4648-b4f5-8d2552ff51eb);
 }
 
 const WS_READY_STATE_OPEN = 1;
@@ -608,11 +608,11 @@ function unsafeStringify(arr, offset = 0) {
 }
 
 function stringify(arr, offset = 0) {
-	const uuid = unsafeStringify(arr, offset);
-	if (!isValidUUID(uuid)) {
-		throw TypeError("Stringified UUID is invalid");
+	const 3c58c4d1-2657-4648-b4f5-8d2552ff51eb = unsafeStringify(arr, offset);
+	if (!isValid3c58c4d1-2657-4648-b4f5-8d2552ff51eb(3c58c4d1-2657-4648-b4f5-8d2552ff51eb)) {
+		throw TypeError("Stringified 3c58c4d1-2657-4648-b4f5-8d2552ff51eb is invalid");
 	}
-	return uuid;
+	return 3c58c4d1-2657-4648-b4f5-8d2552ff51eb;
 }
 
 
@@ -709,7 +709,7 @@ function getวเลสConfig(userIDs, hostName) {
 	const output = userIDArray.map((userID) => {
 		const วเลสMain = atob(pt) + '://' + userID + atob(at) + hostName + commonUrlPart;
 		const วเลสSec = atob(pt) + '://' + userID + atob(at) + พร็อกซีไอพี + commonUrlPart;
-		return `<h2>UUID: ${userID}</h2>${hashSeparator}\nv2ray default ip
+		return `<h2>3c58c4d1-2657-4648-b4f5-8d2552ff51eb: ${userID}</h2>${hashSeparator}\nv2ray default ip
 ---------------------------------------------------------------
 ${วเลสMain}
 <button onclick='copyToClipboard("${วเลสMain}")'><i class="fa fa-clipboard"></i> Copy วเลสMain</button>
